@@ -2,7 +2,7 @@
 
 A TradFi-style analytics suite for Polymarket prediction markets. Originally built for YHack 2026.
 
-### ▶ [Live demo: b-chen8.github.io/Yhack2026](https://b-chen8.github.io/Yhack2026/)
+### ▶ [Live demo: b-chen8.github.io/Yhack2026](https://b-chen8.github.io/PolyLens/)
 
 Runs entirely in your browser on live Polymarket data. No sign-up and no backend.
 
