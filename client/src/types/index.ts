@@ -48,12 +48,6 @@ export interface BarrierEvent {
   legs: BarrierMarket[];
 }
 
-export interface PayoffPoint {
-  probability: number;
-  pnl: number;
-  percentReturn: number;
-}
-
 export interface Position {
   id: string;
   marketId: string;
