@@ -91,7 +91,7 @@ export default function Markets() {
       if (sortBy === 'probability') {
         const ap = getYesPrice(a) ?? 0.5
         const bp = getYesPrice(b) ?? 0.5
-        return Math.abs(bp - 0.5) - Math.abs(ap - 0.5) // closest to 50% = more interesting
+        return Math.abs(ap - 0.5) - Math.abs(bp - 0.5) // closest to 50% = more interesting
       }
       if (sortBy === 'endDate') {
         const ad = a.endDate ? new Date(a.endDate).getTime() : Infinity

@@ -2,13 +2,16 @@
 
 A TradFi-style analytics suite for Polymarket prediction markets. Originally built for YHack 2026.
 
-### ▶ [Live demo: b-chen8.github.io/Yhack2026](https://b-chen8.github.io/PolyLens/)
+### ▶ [Live demo: b-chen8.github.io/PolyLens](https://b-chen8.github.io/PolyLens/)
 
 Runs entirely in your browser on live Polymarket data. No sign-up and no backend.
 
 PolyLens gives prediction-market traders the kind of tooling that exists for options and futures: payoff curves, hedging with implied volatility, and probability-weighted portfolio risk. It uses live Polymarket data throughout.
 
 ## Tools
+
+**Dashboard**
+The home page: 24h volume, total volume and liquidity across the top markets, the top markets by volume, and links to each tool.
 
 **Markets Browser**
 Live Polymarket markets with real-time prices over WebSocket (`● LIVE`), sortable by volume, liquidity, probability and end date. "Analyze" opens the market in the P&L Calculator.
@@ -113,6 +116,7 @@ The build uses relative asset paths and hash URLs (`/#/hedge`), so it works unde
 | POST | `/api/analytics/scenario` | Bear/base/bull scenario paths over time |
 | POST | `/api/analytics/hedge` | Crypto position + barrier legs: payoff curve, implied vols, fair values, edge, cover sizes, breakevens |
 | POST | `/api/analytics/portfolio` | Outcome groups, expected P&L, chance of profit, worst/best/5% tail, histogram, scenarios |
+| GET | `/api/activity?limit=` | Recent simulated orders and a few active markets, merged and sorted newest first (default 20) |
 | GET/POST/DELETE | `/api/orders` | Simulated order records in MongoDB (never sent to Polymarket) |
 
 Example hedge request (spot is looked up when only `asset` is given):

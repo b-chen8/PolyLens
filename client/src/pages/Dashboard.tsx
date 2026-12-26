@@ -152,7 +152,7 @@ export default function Dashboard() {
         {error && (
           <div className="flex items-center gap-3 bg-red-500/10 border border-red-500/20 rounded-xl p-4 text-sm text-red-400 mb-4">
             <AlertCircle size={16} />
-            <span>Failed to load markets. Is the server running?</span>
+            <span>Couldn't load markets from Polymarket. Check your connection and try Refresh.</span>
           </div>
         )}
 

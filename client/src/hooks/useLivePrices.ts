@@ -20,13 +20,6 @@ function bestOf(bids: Level[] = [], asks: Level[] = []) {
   return { bid: b.length ? Math.max(...b) : NaN, ask: a.length ? Math.min(...a) : NaN }
 }
 
-export interface LivePrice {
-  tokenId: string
-  price: number
-  side: 'BUY' | 'SELL'
-  timestamp: number
-}
-
 interface UsePolymarketWSOptions {
   tokenIds: string[]
   enabled?: boolean

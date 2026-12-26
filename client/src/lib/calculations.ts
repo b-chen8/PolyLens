@@ -55,7 +55,3 @@ export function formatCurrency(value: number, compact = false): string {
     maximumFractionDigits: 2,
   }).format(value);
 }
-
-export function formatPercent(value: number): string {
-  return `${value >= 0 ? '+' : ''}${value.toFixed(1)}%`;
-}
