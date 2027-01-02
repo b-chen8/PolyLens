@@ -6,6 +6,15 @@ const POLL_INTERVAL_MS = 12000 // poll every 12s when WS is not connected
 const PING_INTERVAL_MS = 10000 // Polymarket drops idle sockets; it expects a text "PING"
 // Polymarket's displayed price: bid/ask midpoint, or last trade if the spread is wider than this
 const MAX_MID_SPREAD = 0.1
+// Reconnect backoff: 1s, 2s, 4s… capped at 30s, so an outage doesn't bring every client back at once
+const RECONNECT_BASE_MS = 1000
+const RECONNECT_MAX_MS = 30000
+
+/** Delay before reconnect attempt `attempt` (0-based): exponential, capped, minus up to 20% jitter. */
+export function reconnectDelay(attempt: number, random = Math.random): number {
+  const base = Math.min(RECONNECT_BASE_MS * 2 ** attempt, RECONNECT_MAX_MS)
+  return Math.round(base * (0.8 + 0.2 * random()))
+}
 
 type Level = { price: string }
 
@@ -33,6 +42,8 @@ export function useLivePrices({ tokenIds, enabled = true }: UsePolymarketWSOptio
   const wsRef = useRef<WebSocket | null>(null)
   const reconnectTimer = useRef<ReturnType<typeof setTimeout> | null>(null)
   const pingTimer = useRef<ReturnType<typeof setInterval> | null>(null)
+  // Failed attempts since the last successful open; sets the next reconnect delay
+  const reconnectAttempt = useRef(0)
   const tokenIdsRef = useRef(tokenIds)
   // Assets whose spread is too wide for a midpoint: these follow last trade instead
   const wideSpread = useRef<Set<string>>(new Set())
@@ -52,6 +63,7 @@ export function useLivePrices({ tokenIds, enabled = true }: UsePolymarketWSOptio
 
     ws.onopen = () => {
       setStatus('connected')
+      reconnectAttempt.current = 0
       // Subscribe to the market channel for all token IDs
       ws.send(JSON.stringify({ type: 'market', assets_ids: tokenIdsRef.current }))
       pingTimer.current = setInterval(() => {
@@ -118,8 +130,8 @@ export function useLivePrices({ tokenIds, enabled = true }: UsePolymarketWSOptio
       if (pingTimer.current) clearInterval(pingTimer.current)
       setStatus('disconnected')
       wsRef.current = null
-      // Auto-reconnect after 5s
-      reconnectTimer.current = setTimeout(connect, 5000)
+      // Auto-reconnect, waiting longer after each failed attempt
+      reconnectTimer.current = setTimeout(connect, reconnectDelay(reconnectAttempt.current++))
     }
   }, [enabled])
 
